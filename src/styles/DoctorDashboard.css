@@ -1,0 +1,540 @@
+/* DoctorDashboard.css */
+.doctor-dashboard {
+  min-height: 100vh;
+  background: var(--gris-suave);
+}
+
+.doctor-header {
+  background: linear-gradient(135deg, var(--azul-claro), var(--turquesa));
+  color: var(--blanco);
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.doctor-header h1 {
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.logout-btn {
+  background: rgba(255,255,255,0.9);
+  color: var(--azul-oscuro);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.logout-btn:hover {
+  background: var(--blanco);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 118, 51, 0.4);
+}
+
+.doctor-nav {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border-glassmorphism);
+  border-radius: 20px;
+  padding: 1rem 2rem;
+  display: flex;
+  gap: 1rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  margin-bottom: 2rem;
+}
+
+.doctor-nav button {
+  background: var(--azul-claro);
+  color: var(--blanco);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.doctor-nav button:hover,
+.doctor-nav button.active {
+  background: var(--cyan-claro);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+}
+
+.dashboard-content {
+  padding: 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.section {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border-glassmorphism);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--azul-claro);
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--azul-oscuro);
+  text-shadow: 0 2px 4px rgba(8, 22, 184, 0.2);
+  margin: 0;
+}
+
+.btn-primary {
+  background: var(--azul-claro);
+  color: var(--blanco);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+}
+
+.btn-edit {
+  background: #B2DFDB;
+  color: #004D40;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-right: 0.5rem;
+  transition: all 0.3s;
+}
+
+.btn-edit:hover {
+  background: #80CBC4;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(178, 223, 219, 0.5);
+}
+
+.btn-cancel {
+  background: var(--azul-claro);
+  color: var(--blanco);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-left: 1rem;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+}
+
+.btn-cancel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+}
+
+.btn-delete {
+  background: #F8BBD9;
+  color: #880E4F;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-delete:hover {
+  background: #F48FB1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(248, 187, 217, 0.5);
+}
+
+.appointments-list,
+.history-list,
+.medications-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 1.5rem;
+}
+
+.appointment-card,
+.history-card,
+.medication-card {
+  background: var(--blanco);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(68, 59, 59, 0.1);
+  transition: all 0.3s ease;
+}
+
+.appointment-card:hover,
+.history-card:hover,
+.medication-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.appointment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.appointment-status {
+  color: var(--blanco);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.appointment-details h3,
+.history-card h3,
+.medication-card h3 {
+  color: var(--azul-oscuro);
+  margin: 1rem 0 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.appointment-details h4 {
+  color: var(--azul-oscuro);
+  margin: 1rem 0 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.appointment-details p {
+  color: var(--azul-oscuro);
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.appointment-details strong {
+  color: var(--azul-oscuro);
+  opacity: 0.8;
+}
+
+.diagnosis-section,
+.medicines-section {
+  background: var(--gris-suave);
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.diagnosis-section h4,
+.medicines-section h4 {
+  color: var(--azul-oscuro);
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+}
+
+.medicines-section ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.medicines-section li {
+  color: var(--azul-oscuro);
+  margin: 0.25rem 0;
+}
+
+.appointment-actions {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.no-data {
+  text-align: center;
+  padding: 3rem;
+  color: var(--azul-oscuro);
+  opacity: 0.7;
+  background: var(--blanco);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--gris-suave);
+}
+
+.no-data p {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--blanco);
+  border-radius: 16px;
+  padding: 0;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--gris-suave);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  color: var(--azul-oscuro);
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--azul-oscuro);
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+.close-btn:hover {
+  background: var(--gris-suave);
+  color: var(--azul-oscuro);
+}
+
+.modal-body {
+  padding: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  color: var(--azul-oscuro);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid rgba(68, 59, 59, 0.3);
+  border-radius: 50px;
+  font-size: 1rem;
+  color: var(--azul-oscuro);
+  background: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--azul-claro);
+  background: rgba(255, 255, 255, 0.9);
+  outline: none;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.2);
+}
+
+.form-group textarea {
+  border-radius: 12px;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.medicine-form {
+  background: var(--gris-suave);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--gris-suave);
+}
+
+.medicine-form h4 {
+  color: var(--azul-oscuro);
+  margin: 0 0 1rem 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.medicine-form h5 {
+  color: var(--azul-oscuro);
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.modal-actions {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--gris-suave);
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.patient-info,
+.appointment-info,
+.diagnosis-info,
+.medicines-info {
+  margin-bottom: 2rem;
+}
+
+.patient-info h4,
+.appointment-info h4,
+.diagnosis-info h4,
+.medicines-info h4 {
+  color: var(--azul-oscuro);
+  margin: 0 0 1rem 0;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.patient-info p,
+.appointment-info p,
+.diagnosis-info p {
+  color: var(--azul-oscuro);
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.patient-info strong,
+.appointment-info strong,
+.diagnosis-info strong {
+  color: var(--azul-oscuro);
+  opacity: 0.8;
+}
+
+.medicines-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.medicines-info li {
+  color: var(--azul-oscuro);
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  background: var(--gris-suave);
+  border-radius: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding: 1rem;
+  }
+  
+  .doctor-nav {
+    padding: 1rem;
+    flex-direction: column;
+  }
+  
+  .appointments-list,
+  .history-list,
+  .medications-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .modal-content {
+    width: 95%;
+    margin: 1rem;
+  }
+  
+  .modal-body {
+    padding: 1.5rem;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .appointment-card,
+  .history-card,
+  .medication-card {
+    padding: 1rem;
+  }
+  
+  .appointment-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .modal-header {
+    padding: 1rem 1.5rem;
+  }
+  
+  .modal-header h3 {
+    font-size: 1.3rem;
+  }
+}
